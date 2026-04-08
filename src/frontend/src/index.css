@@ -1,0 +1,351 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-display: "Inter", -apple-system, system-ui, sans-serif;
+    --font-body: "Inter", -apple-system, system-ui, sans-serif;
+    --font-mono: "Menlo", "Monaco", monospace;
+    --radius: 0.75rem;
+
+    /* Design tokens (hex values mapped to oklch for Tailwind) */
+    --bg: #0f0f23;
+    --card-bg: #1a1a2e;
+    --card-border: #2d2d44;
+    --primary: #6366f1;
+    --secondary: #8b5cf6;
+    --text-primary: #e2e8f0;
+    --text-muted: #64748b;
+    --error: #ef4444;
+    --success: #10b981;
+
+    /* OKLCH tokens for shadcn/ui compatibility */
+    --background: 0.0588 0.001 264.4;
+    --foreground: 0.92 0.014 264.2;
+    --card: 0.109 0.003 264;
+    --card-foreground: 0.92 0.014 264.2;
+    --popover: 0.145 0.003 264;
+    --popover-foreground: 0.92 0.014 264.2;
+
+    --primary: 0.56 0.22 264;
+    --primary-foreground: 0.0588 0.001 264.4;
+
+    --secondary: 0.58 0.22 292;
+    --secondary-foreground: 0.92 0.014 264.2;
+    --muted: 0.18 0.003 264;
+    --muted-foreground: 0.4 0.01 264;
+
+    --accent: 0.56 0.22 264;
+    --accent-foreground: 0.0588 0.001 264.4;
+
+    --destructive: 0.59 0.184 25.5;
+    --destructive-foreground: 0.92 0.014 264.2;
+
+    --border: 0.18 0.003 264;
+    --input: 0.18 0.003 264;
+    --ring: 0.56 0.22 264;
+
+    --chart-1: 0.65 0.22 40;
+    --chart-2: 0.6 0.12 185;
+    --chart-3: 0.4 0.07 227;
+    --chart-4: 0.83 0.19 84;
+    --chart-5: 0.77 0.19 70;
+
+    --sidebar: 0.109 0.003 264;
+    --sidebar-foreground: 0.92 0.014 264.2;
+    --sidebar-primary: 0.56 0.22 264;
+    --sidebar-primary-foreground: 0.0588 0.001 264.4;
+    --sidebar-accent: 0.145 0.003 264;
+    --sidebar-accent-foreground: 0.92 0.014 264.2;
+    --sidebar-border: 0.18 0.003 264;
+    --sidebar-ring: 0.56 0.22 264;
+  }
+
+  .dark {
+    --background: 0.0588 0.001 264.4;
+    --foreground: 0.92 0.014 264.2;
+    --card: 0.109 0.003 264;
+    --card-foreground: 0.92 0.014 264.2;
+    --popover: 0.145 0.003 264;
+    --popover-foreground: 0.92 0.014 264.2;
+
+    --primary: 0.56 0.22 264;
+    --primary-foreground: 0.0588 0.001 264.4;
+
+    --secondary: 0.58 0.22 292;
+    --secondary-foreground: 0.92 0.014 264.2;
+    --muted: 0.18 0.003 264;
+    --muted-foreground: 0.4 0.01 264;
+
+    --accent: 0.56 0.22 264;
+    --accent-foreground: 0.0588 0.001 264.4;
+
+    --destructive: 0.59 0.184 25.5;
+    --destructive-foreground: 0.92 0.014 264.2;
+
+    --border: 0.18 0.003 264;
+    --input: 0.18 0.003 264;
+    --ring: 0.56 0.22 264;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    color-scheme: dark;
+  }
+
+  body {
+    background-color: #0f0f23;
+    color: #e2e8f0;
+    font-family: "Inter", -apple-system, system-ui, sans-serif;
+    @apply antialiased;
+  }
+
+  *:focus-visible {
+    outline: 2px solid #6366f1;
+    outline-offset: 2px;
+  }
+}
+
+@layer utilities {
+  .transition-smooth {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .button-interactive {
+    transition: all 0.15s ease;
+  }
+  .button-interactive:hover {
+    transform: scale(1.02);
+  }
+  .button-interactive:active {
+    transform: scale(0.98);
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 44px;
+    padding: 12px 24px;
+    border-radius: 8px;
+    background-color: #6366f1;
+    color: #ffffff;
+    font-weight: 600;
+    font-size: 14px;
+    min-width: 100px;
+    cursor: pointer;
+    border: none;
+    transition: all 0.15s ease;
+  }
+  .btn-primary:hover {
+    background-color: #8b5cf6;
+    transform: scale(1.02);
+  }
+  .btn-primary:active {
+    transform: scale(0.98);
+  }
+  .btn-primary:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+  }
+
+  .btn-outline {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 44px;
+    padding: 12px 24px;
+    border-radius: 8px;
+    background-color: transparent;
+    color: #6366f1;
+    font-weight: 600;
+    font-size: 14px;
+    min-width: 100px;
+    cursor: pointer;
+    border: 1.5px solid #6366f1;
+    transition: all 0.15s ease;
+  }
+  .btn-outline:hover {
+    background-color: rgba(99, 102, 241, 0.1);
+    transform: scale(1.02);
+  }
+  .btn-outline:active {
+    transform: scale(0.98);
+  }
+
+  .card-video {
+    background-color: #1a1a2e;
+    border: 1px solid #2d2d44;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    overflow: hidden;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    cursor: pointer;
+    min-width: 300px;
+  }
+  .card-video:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.3);
+  }
+
+  .skeleton-shimmer {
+    background: linear-gradient(90deg, #2d2d44 0%, #3a3a5c 50%, #2d2d44 100%);
+    background-size: 1000px 100%;
+    animation: shimmer 2s infinite linear;
+  }
+
+  .toast-success {
+    background-color: #10b981;
+    color: #ffffff;
+    animation: toast-in 0.3s ease-out;
+  }
+
+  .toast-error {
+    background-color: #ef4444;
+    color: #ffffff;
+    animation: toast-in 0.3s ease-out;
+  }
+
+  .modal-backdrop {
+    animation: fadeIn 0.3s ease-out;
+  }
+
+  .modal-content-desktop {
+    animation: scaleIn 0.4s ease-out;
+  }
+
+  .modal-content-mobile {
+    animation: slideUp 0.4s ease-out;
+  }
+
+  .card-slide-in {
+    animation: cardSlideIn 0.4s ease-out;
+  }
+
+  .shake {
+    animation: shake 0.4s ease-out;
+  }
+
+  .input-valid {
+    border-color: #10b981 !important;
+  }
+
+  .input-error {
+    border-color: #ef4444 !important;
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -1000px 0;
+  }
+  100% {
+    background-position: 1000px 0;
+  }
+}
+
+@keyframes fadeIn {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes fadeOut {
+  0% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes slideUp {
+  0% {
+    transform: translateY(32px);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes scaleIn {
+  0% {
+    transform: scale(0.95);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes cardSlideIn {
+  0% {
+    transform: scale(0.95) translateY(8px);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1) translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  20% {
+    transform: translateX(-8px);
+  }
+  40% {
+    transform: translateX(8px);
+  }
+  60% {
+    transform: translateX(-6px);
+  }
+  80% {
+    transform: translateX(6px);
+  }
+}
+
+@keyframes toast-in {
+  0% {
+    transform: translateY(8px);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
