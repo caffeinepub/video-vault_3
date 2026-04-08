@@ -16,14 +16,17 @@ interface RawVideo {
   video_url: string;
   thumbnail_url: string;
   created_at: number | string;
+  is_favorite?: boolean;
+}
+
+function buildUrl(path: string): string {
+  return import.meta.env.DEV
+    ? `${BASE_URL}${path}?canisterId=${CANISTER_ID}`
+    : `${BASE_URL}${path}`;
 }
 
 export async function getVideos(): Promise<Video[]> {
-  const url = import.meta.env.DEV
-    ? `${BASE_URL}/videos?canisterId=${CANISTER_ID}`
-    : `${BASE_URL}/videos`;
-
-  const response = await fetch(url, {
+  const response = await fetch(buildUrl("/videos"), {
     headers: { "Content-Type": "application/json" },
   });
 
@@ -38,15 +41,12 @@ export async function getVideos(): Promise<Video[]> {
     video_url: v.video_url,
     thumbnail_url: v.thumbnail_url,
     created_at: BigInt(v.created_at),
+    is_favorite: v.is_favorite ?? false,
   }));
 }
 
 export async function addVideo(data: UploadFormData): Promise<AddVideoResult> {
-  const url = import.meta.env.DEV
-    ? `${BASE_URL}/upload?canisterId=${CANISTER_ID}`
-    : `${BASE_URL}/upload`;
-
-  const response = await fetch(url, {
+  const response = await fetch(buildUrl("/upload"), {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({
@@ -63,4 +63,34 @@ export async function addVideo(data: UploadFormData): Promise<AddVideoResult> {
 
   const result = (await response.json()) as { success: boolean };
   return { success: result.success };
+}
+
+export async function deleteVideo(id: bigint): Promise<boolean> {
+  try {
+    const response = await fetch(buildUrl("/delete"), {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ id: Number(id) }),
+    });
+    if (!response.ok) return false;
+    const result = (await response.json()) as { success: boolean };
+    return result.success ?? false;
+  } catch {
+    return false;
+  }
+}
+
+export async function toggleFavorite(id: bigint): Promise<boolean> {
+  try {
+    const response = await fetch(buildUrl("/toggle-favorite"), {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ id: Number(id) }),
+    });
+    if (!response.ok) return false;
+    const result = (await response.json()) as { is_favorite: boolean };
+    return result.is_favorite ?? false;
+  } catch {
+    return false;
+  }
 }

@@ -93,6 +93,7 @@ export interface Video {
     id: bigint;
     title: string;
     created_at: Timestamp;
+    is_favorite: boolean;
     video_url: string;
     thumbnail_url: string;
 }
@@ -114,9 +115,11 @@ export interface HttpResponse {
 }
 export interface backendInterface {
     add_video(title: string, video_url: string, thumbnail_url_opt: string | null): Promise<AddVideoResult>;
+    delete_video(id: bigint): Promise<boolean>;
     get_all_videos(): Promise<Array<Video>>;
     http_request(request: HttpRequest): Promise<HttpResponse>;
     http_request_update(request: HttpRequest): Promise<HttpResponse>;
+    toggle_favorite(id: bigint): Promise<boolean>;
 }
 import type { HttpResponse as _HttpResponse } from "./declarations/backend.did.d.ts";
 export class Backend implements backendInterface {
@@ -132,6 +135,20 @@ export class Backend implements backendInterface {
             }
         } else {
             const result = await this.actor.add_video(arg0, arg1, to_candid_opt_n1(this._uploadFile, this._downloadFile, arg2));
+            return result;
+        }
+    }
+    async delete_video(arg0: bigint): Promise<boolean> {
+        if (this.processError) {
+            try {
+                const result = await this.actor.delete_video(arg0);
+                return result;
+            } catch (e) {
+                this.processError(e);
+                throw new Error("unreachable");
+            }
+        } else {
+            const result = await this.actor.delete_video(arg0);
             return result;
         }
     }
@@ -175,6 +192,20 @@ export class Backend implements backendInterface {
         } else {
             const result = await this.actor.http_request_update(arg0);
             return from_candid_HttpResponse_n2(this._uploadFile, this._downloadFile, result);
+        }
+    }
+    async toggle_favorite(arg0: bigint): Promise<boolean> {
+        if (this.processError) {
+            try {
+                const result = await this.actor.toggle_favorite(arg0);
+                return result;
+            } catch (e) {
+                this.processError(e);
+                throw new Error("unreachable");
+            }
+        } else {
+            const result = await this.actor.toggle_favorite(arg0);
+            return result;
         }
     }
 }

@@ -1,22 +1,23 @@
 {
-  "overview": "Video Vault is a personal video library PWA on the Internet Computer. Store video links on-chain, browse your collection in a responsive grid, watch videos in a fullscreen player, and upload new videos — all with full offline support and a sleek dark theme.",
+  "overview": "Video Vault is a personal video library PWA on the Internet Computer. Store, organize, and play back your video collection with search, favorites, delete, and live stats — all in a polished dark-themed interface with offline support.",
   "features": [
-    "Responsive video grid with skeleton loaders and empty/error states",
-    "Upload modal with real-time validation and confetti celebration",
-    "Fullscreen HTML5 video player with swipe/ESC/click-outside close",
-    "PWA with service worker, offline mode, and install prompt",
-    "On-chain video storage via Motoko backend canister",
-    "Full keyboard navigation and screen reader accessibility"
+    "Personal video library with upload and playback",
+    "Real-time search and filter by title",
+    "Favorites toggle with dedicated favorites view",
+    "Delete videos with confirmation dialog",
+    "Header stats: total videos and favorites count",
+    "Progressive Web App with offline support",
+    "Fully accessible with keyboard navigation and ARIA"
   ],
   "category": "productivity",
   "tags": [
     "video",
     "library",
     "pwa",
-    "icp",
-    "motoko",
-    "offline",
-    "dark-theme"
+    "favorites",
+    "search",
+    "personal",
+    "offline"
   ],
-  "last_updated": "2026-04-08T21:12:40.292Z"
+  "last_updated": "2026-04-08T22:59:29.099Z"
 }

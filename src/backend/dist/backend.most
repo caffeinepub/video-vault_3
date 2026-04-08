@@ -7,6 +7,7 @@ type Video__1048425805 =
   {
     created_at : Timestamp__807515103;
     id : Nat;
+    is_favorite : Bool;
     thumbnail_url : Text;
     title : Text;
     video_url : Text

@@ -14,6 +14,7 @@ export const Video = IDL.Record({
   'id' : IDL.Nat,
   'title' : IDL.Text,
   'created_at' : Timestamp,
+  'is_favorite' : IDL.Bool,
   'video_url' : IDL.Text,
   'thumbnail_url' : IDL.Text,
 });
@@ -36,9 +37,11 @@ export const idlService = IDL.Service({
       [AddVideoResult],
       [],
     ),
+  'delete_video' : IDL.Func([IDL.Nat], [IDL.Bool], []),
   'get_all_videos' : IDL.Func([], [IDL.Vec(Video)], ['query']),
   'http_request' : IDL.Func([HttpRequest], [HttpResponse], ['query']),
   'http_request_update' : IDL.Func([HttpRequest], [HttpResponse], []),
+  'toggle_favorite' : IDL.Func([IDL.Nat], [IDL.Bool], []),
 });
 
 export const idlInitArgs = [];
@@ -50,6 +53,7 @@ export const idlFactory = ({ IDL }) => {
     'id' : IDL.Nat,
     'title' : IDL.Text,
     'created_at' : Timestamp,
+    'is_favorite' : IDL.Bool,
     'video_url' : IDL.Text,
     'thumbnail_url' : IDL.Text,
   });
@@ -72,9 +76,11 @@ export const idlFactory = ({ IDL }) => {
         [AddVideoResult],
         [],
       ),
+    'delete_video' : IDL.Func([IDL.Nat], [IDL.Bool], []),
     'get_all_videos' : IDL.Func([], [IDL.Vec(Video)], ['query']),
     'http_request' : IDL.Func([HttpRequest], [HttpResponse], ['query']),
     'http_request_update' : IDL.Func([HttpRequest], [HttpResponse], []),
+    'toggle_favorite' : IDL.Func([IDL.Nat], [IDL.Bool], []),
   });
 };
 

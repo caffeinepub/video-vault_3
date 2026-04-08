@@ -11,6 +11,7 @@ export interface Video {
     id: bigint;
     title: string;
     created_at: Timestamp;
+    is_favorite: boolean;
     video_url: string;
     thumbnail_url: string;
 }
@@ -32,7 +33,9 @@ export interface HttpResponse {
 }
 export interface backendInterface {
     add_video(title: string, video_url: string, thumbnail_url_opt: string | null): Promise<AddVideoResult>;
+    delete_video(id: bigint): Promise<boolean>;
     get_all_videos(): Promise<Array<Video>>;
     http_request(request: HttpRequest): Promise<HttpResponse>;
     http_request_update(request: HttpRequest): Promise<HttpResponse>;
+    toggle_favorite(id: bigint): Promise<boolean>;
 }

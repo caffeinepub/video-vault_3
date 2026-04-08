@@ -4,6 +4,7 @@ export interface Video {
   video_url: string;
   thumbnail_url: string;
   created_at: bigint;
+  is_favorite: boolean;
 }
 
 export interface AddVideoResult {

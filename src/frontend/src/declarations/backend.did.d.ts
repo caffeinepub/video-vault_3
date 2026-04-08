@@ -28,14 +28,17 @@ export interface Video {
   'id' : bigint,
   'title' : string,
   'created_at' : Timestamp,
+  'is_favorite' : boolean,
   'video_url' : string,
   'thumbnail_url' : string,
 }
 export interface _SERVICE {
   'add_video' : ActorMethod<[string, string, [] | [string]], AddVideoResult>,
+  'delete_video' : ActorMethod<[bigint], boolean>,
   'get_all_videos' : ActorMethod<[], Array<Video>>,
   'http_request' : ActorMethod<[HttpRequest], HttpResponse>,
   'http_request_update' : ActorMethod<[HttpRequest], HttpResponse>,
+  'toggle_favorite' : ActorMethod<[bigint], boolean>,
 }
 export declare const idlService: IDL.ServiceClass;
 export declare const idlInitArgs: IDL.Type[];

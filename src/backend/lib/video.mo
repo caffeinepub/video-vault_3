@@ -1,5 +1,6 @@
 import List "mo:core/List";
 import Int "mo:core/Int";
+import Nat "mo:core/Nat";
 import Text "mo:core/Text";
 import Types "../types/video";
 import CommonTypes "../types/common";
@@ -9,7 +10,7 @@ module {
 
   let corsHeaders : [(Text, Text)] = [
     ("Access-Control-Allow-Origin", "*"),
-    ("Access-Control-Allow-Methods", "GET,POST"),
+    ("Access-Control-Allow-Methods", "GET,POST,DELETE,PATCH"),
     ("Access-Control-Allow-Headers", "Content-Type"),
   ];
 
@@ -25,7 +26,7 @@ module {
       case (?url) if (url == "") PLACEHOLDER_THUMBNAIL else url;
       case null PLACEHOLDER_THUMBNAIL;
     };
-    { id = nextId; title; video_url; thumbnail_url; created_at = now };
+    { id = nextId; title; video_url; thumbnail_url; created_at = now; is_favorite = false };
   };
 
   public func getAllVideos(videos : List.List<Types.Video>) : [Types.Video] {
@@ -34,13 +35,42 @@ module {
     if (sorted.size() <= 20) sorted else sorted.sliceToArray(0, 20);
   };
 
+  // Delete a video by id; returns true if found and removed
+  public func deleteVideo(videos : List.List<Types.Video>, id : Nat) : Bool {
+    switch (videos.findIndex(func(v : Types.Video) : Bool { v.id == id })) {
+      case null false;
+      case (?_idx) {
+        // Rebuild list without the target video
+        let kept = videos.filter(func(v : Types.Video) : Bool { v.id != id });
+        videos.clear();
+        videos.append(kept);
+        true;
+      };
+    };
+  };
+
+  // Toggle is_favorite for the given id; returns new favorite state or null if not found
+  public func toggleFavorite(videos : List.List<Types.Video>, id : Nat) : ?Bool {
+    switch (videos.findIndex(func(v : Types.Video) : Bool { v.id == id })) {
+      case null null;
+      case (?idx) {
+        let video = videos.at(idx);
+        let newFav = not video.is_favorite;
+        videos.put(idx, { video with is_favorite = newFav });
+        ?newFav;
+      };
+    };
+  };
+
   public func videosToJson(vids : [Types.Video]) : Text {
     let parts = vids.map(func(v : Types.Video) : Text {
+      let favStr = if (v.is_favorite) "true" else "false";
       "{\"id\":" # v.id.toText() #
       ",\"title\":\"" # escapeJson(v.title) # "\"" #
       ",\"video_url\":\"" # escapeJson(v.video_url) # "\"" #
       ",\"thumbnail_url\":\"" # escapeJson(v.thumbnail_url) # "\"" #
-      ",\"created_at\":" # v.created_at.toText() # "}"
+      ",\"created_at\":" # v.created_at.toText() #
+      ",\"is_favorite\":" # favStr # "}"
     });
     "[" # parts.values().join(",") # "]";
   };
@@ -51,18 +81,18 @@ module {
   ) : CommonTypes.HttpResponse {
     let jsonHeaders : [(Text, Text)] = [
       ("Access-Control-Allow-Origin", "*"),
-      ("Access-Control-Allow-Methods", "GET,POST"),
+      ("Access-Control-Allow-Methods", "GET,POST,DELETE,PATCH"),
       ("Access-Control-Allow-Headers", "Content-Type"),
       ("Content-Type", "application/json"),
     ];
     let htmlHeaders : [(Text, Text)] = [
       ("Access-Control-Allow-Origin", "*"),
-      ("Access-Control-Allow-Methods", "GET,POST"),
+      ("Access-Control-Allow-Methods", "GET,POST,DELETE,PATCH"),
       ("Access-Control-Allow-Headers", "Content-Type"),
       ("Content-Type", "text/html; charset=utf-8"),
     ];
-    if (request.method == "POST") {
-      // Upgrade POST requests to update calls
+    if (request.method == "POST" or request.method == "DELETE" or request.method == "PATCH") {
+      // Upgrade mutation requests to update calls
       { status_code = 200; headers = corsHeaders; body = "".encodeUtf8(); upgrade = ?true };
     } else if (request.method == "GET" and request.url == "/videos") {
       let videoArray = getAllVideos(videos);
@@ -86,7 +116,7 @@ module {
   ) : CommonTypes.HttpResponse {
     let jsonHeaders : [(Text, Text)] = [
       ("Access-Control-Allow-Origin", "*"),
-      ("Access-Control-Allow-Methods", "GET,POST"),
+      ("Access-Control-Allow-Methods", "GET,POST,DELETE,PATCH"),
       ("Access-Control-Allow-Headers", "Content-Type"),
       ("Content-Type", "application/json"),
     ];
@@ -105,6 +135,47 @@ module {
         };
         let responseJson = "{\"success\":true,\"id\":" # nextId.toText() # "}";
         { status_code = 200; headers = jsonHeaders; body = responseJson.encodeUtf8(); upgrade = null };
+      };
+    };
+  };
+
+  // Parse a JSON body of shape {"id": <number>} and return the Nat id
+  public func parseIdBody(body : Blob) : ?Nat {
+    switch (body.decodeUtf8()) {
+      case null null;
+      case (?text) {
+        let searchTarget = "\"id\":";
+        if (not text.contains(#text searchTarget)) return null;
+        let parts = text.split(#text searchTarget);
+        switch (parts.next()) {
+          case null null;
+          case (?_before) {
+            switch (parts.next()) {
+              case null null;
+              case (?after) {
+                // skip whitespace, collect digits
+                let chars = after.toIter();
+                var acc = "";
+                var done = false;
+                var started = false;
+                while (not done) {
+                  switch (chars.next()) {
+                    case null { done := true };
+                    case (?c) {
+                      if (c >= '0' and c <= '9') {
+                        acc := acc # Text.fromChar(c);
+                        started := true;
+                      } else if (started) {
+                        done := true;
+                      };
+                    };
+                  };
+                };
+                if (acc == "") null else Nat.fromText(acc);
+              };
+            };
+          };
+        };
       };
     };
   };
